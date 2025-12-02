@@ -20,6 +20,9 @@ import java.util.Properties;
 import java.util.Queue;
 import java.util.stream.Stream;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -84,6 +87,7 @@ public enum Lang implements TimeLangProvider {
 	ERROR_PVP_COOLDOWN("Error_PvP_Cooldown", Replacement.TIME),
 	ERROR_PVP_TOGGLE_NO_PVP("Error_PvPToggle_NoPvP"),
 	ERROR_PVP_TOGGLE_FORCE_PVP("Error_PvPToggle_ForcePvP"),
+    ERROR_PVP_TOGGLE_ADMIN_FORCE_PVP("Error_PvPToggle_Admin_ForcePvP"),
 	ERROR_PERMISSION("Error_Permission"),
 	ERROR_NOT_PLAYER("Error_Not_Player"),
 	MONEY_REWARD("Money_Reward", Replacement.VICTIM, Replacement.MONEY),
@@ -273,7 +277,13 @@ public enum Lang implements TimeLangProvider {
 
 	@NotNull
 	public static String getString(final String key) {
-		final String message = LANG_PROPERTIES.getProperty(key);
+		String rawMessage = LANG_PROPERTIES.getProperty(key);
+        if (rawMessage  == null) {
+            Log.warning("Missing message key: " + key);
+            return "Missing message for key: " + key;
+        }
+        Component miniMessage = MiniMessage.miniMessage().deserialize(rawMessage);
+        String message = LegacyComponentSerializer.legacyAmpersand().serialize(miniMessage);
 		return ChatUtils.colorize(message).replace(Replacement.PREFIX.getPlaceholder(), PREFIX.msg());
 	}
 

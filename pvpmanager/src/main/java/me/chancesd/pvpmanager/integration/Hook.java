@@ -22,8 +22,7 @@ public enum Hook {
 	TAB("TAB"),
 	TOWNY("Towny"),
 	HUSKTOWNS("HuskTowns"),
-	HUSKCLAIMS("HuskClaims"),
-	KINGDOMSX("Kingdoms");
+	HUSKCLAIMS("HuskClaims");
 
 	@NotNull
 	private final String pluginName;

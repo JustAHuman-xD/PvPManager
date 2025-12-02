@@ -46,6 +46,7 @@ public class CombatPlayer extends EcoPlayer {
 	private boolean lastDeathWasPvP;
 	private long toggleTime;
 	private long respawnTime;
+    private volatile long initialTaggedTime;
 	private volatile long taggedTime;
 	private volatile long totalTagTime;
 	private long lastKillCommandTime;
@@ -159,7 +160,9 @@ public class CombatPlayer extends EcoPlayer {
 			return;
 		}
 
-		this.taggedTime = System.currentTimeMillis();
+        long now = System.currentTimeMillis();
+        if (!tagged) this.initialTaggedTime = now;
+		this.taggedTime = now;
 		addEnemy(other);
 
 		if (tagged) {
@@ -360,6 +363,10 @@ public class CombatPlayer extends EcoPlayer {
 		this.override = !override;
 		return this.override;
 	}
+
+    public final long getInitialTaggedTime() {
+        return initialTaggedTime;
+    }
 
 	public final long getTaggedTime() {
 		return taggedTime;

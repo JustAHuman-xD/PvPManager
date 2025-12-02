@@ -10,10 +10,9 @@ General Settings:
   # Changes the language, to see all options use '/pmr locale' ingame
   Locale: EN
   # Controls if the plugin will use teams, needed for changing nametags and some other things, disable if there are conflicts with other plugins
-  Use Scoreboard Teams: true
+  Use Scoreboard Teams: false
   # List of worlds where PvPManager will have no effect
-  World Exclusions:
-    - 'example'
+  World Exclusions: []
 
 ######################
 ####  Combat Tag  ####
@@ -23,7 +22,7 @@ Combat Tag:
   # How long should the combat tag last in seconds
   Time: 15
   # Sets the player glowing while tagged, for MC 1.9+
-  Glowing: true
+  Glowing: false
   # Will untag the player when they kill their current enemies
   Untag On Kill: false
   # Allow players to tag themselves with a bow, enderpearl, etc
@@ -36,22 +35,22 @@ Combat Tag:
   Display:
     # Adds a prefix or suffix while the player is in combat
     Nametags:
-      Enabled: true
+      Enabled: false
       # Choose the player's nametag prefix while tagged, '&c' would just color their name red
       # The TAB plugin is required to use placeholders in the nametag
-      Prefix: '&4⚔ &8(&7%pvpmanager_combat_timeleft%s&8) &c'
-      Suffix: ' &f%pvpmanager_player_health%&c❤'
+      Prefix: ''
+      Suffix: ''
     Action Bar:
-      Enabled: true
+      Enabled: false
       # You can use any PlaceholderAPI placeholders here
-      Message: '&8[&c&lCOMBAT&8] &7<time>s &8• &a<barsLeft>&#AA5555<barsPassed> &8• &7%pvpmanager_current_enemy% &8(&c%pvpmanager_current_enemy_health%❤&8)'
+      Message: ''
       # Symbol to use for the progress bar and how many times to repeat it. Other symbols ▊,▮,▯,|
       Symbol: '▊'
       Total Bars: 20
     Boss Bar:
       Enabled: true
       # You can use any PlaceholderAPI placeholders here
-      Message: '&8&l[&c&lCOMBAT&8&l] &e&l<time> seconds'
+      Message: ''
       # See here for bar color options - https://hub.spigotmc.org/javadocs/spigot/org/bukkit/boss/BarColor.html
       BarColor: RED
       # See here for bar style options - https://hub.spigotmc.org/javadocs/spigot/org/bukkit/boss/BarStyle.html
@@ -61,7 +60,7 @@ Combat Tag:
   Actions Blocked:
     EnderPearls: false
     ChorusFruits: false
-    Teleport: true
+    Teleport: false
     # Blocks more types of teleports, not just commands. Can conflict with some plugins
     Unsafe Teleports: false
     Eat: false
@@ -81,23 +80,12 @@ Combat Tag:
       Enabled: false
       # List of materials to block interaction, adding DOOR means all materials that end with DOOR like IRON_DOOR and so on
       # Also blocks physical interactions, having PRESSURE_PLATE also allows blocking the activation of pressure plates
-      List:
-        - 'DOOR'
-        - 'FENCE_GATE'
-        - 'BUTTON'
-        - 'BED'
-        - 'PRESSURE_PLATE'
-        - 'SLAB'
-        - 'STAIRS'
-        - 'CARPET'
+      List: []
     # Command whitelist is recursive, allowing 'tell' will allow 'tell' with any number of arguments
     Commands:
       Enabled: true
       Whitelist: true
-      Command List:
-        - 'tell'
-        - 'msg'
-        - 'combattag'
+      Command List: []
 
 ##################################
 ####  Combat Log Punishments  ####
@@ -114,16 +102,13 @@ Combat Log Punishments:
       Armor: true
   # Punish the player even if he gets kicked by other plugins or by an admin
   Punish On Kick:
-    Enabled: true
+    Enabled: false
     # If Match Kick Reason is enabled, the punishment will be applied only if the kick reason matches the list below
     Match Kick Reason: false
-    Kick Reasons:
-      - 'Kicked for spamming'
-      - 'disconnect.spam'
+    Kick Reasons: []
   # List of commands to execute on combat log, use '{player}' for player name
   # The 'announce' command can be optionally used to broadcast, you can add more or to disable just delete the command
-  Commands On Combat Log:
-    - 'announce {prefix} #f09a11{player} #ed5e26tried to escape combat!'
+  Commands On Combat Log: []
 
 ######################
 ####  PvP Toggle  ####
@@ -131,23 +116,21 @@ Combat Log Punishments:
 # Section for PvP Toggle feature - /pvp or /pvptoggle
 PvP Toggle:
   # Leave it at true unless you want no PvP for new players
-  Default PvP: true
+  Default PvP: false
   # How many seconds until players can use the command again
-  Cooldown: 15
+  Cooldown: 1800
   # What should the player's prefix/suffix be when pvp is on/off
   # You can leave one of them empty '' to disable one of the nametags, or set 'Enabled' to false to disable both
   NameTags:
     Enabled: false
-    Prefix On: '&4PvP On ⚔ '
-    Prefix Off: '&2PvP Off ⚔ '
+    Prefix On: '[PVP]'
+    Prefix Off: ''
   # This setting runs every hour and applies a money fee to every player with PvP disabled, it's a very simplified system 
   # so it doesn't track how long PvP has been off for that player. Leave as 0 to disable
   PvP Disabled Money Fee: 0
   # Command list to execute on PvP toggle, use '{player}' for player name
-  Commands PvP On:
-    - 'examplecommand {player} turned pvp on'
-  Commands PvP Off:
-    - 'examplecommand {player} turned pvp off'
+  Commands PvP On: []
+  Commands PvP Off: []
   # PvP Toggle is forcibly enabled on an attack in all regions with WG's pvp flag set to ALLOW
   # If you want it only on specific regions instead, set WorldGuard Overrides to false and use the pvp-protection flag set to DENY
   WorldGuard Overrides: true
@@ -166,7 +149,7 @@ Anti Border Hopping:
     Renew Combat Tag: true
   # Players will be launched back when trying to enter a safe zone
   Push Back:
-    Enabled: true
+    Enabled: false
     # How much force for the pushback (Minimum 0.1 and Maximum 4)
     Force: 1.2
     # Takes elytra from player chest slot and puts it in their inventory
@@ -177,11 +160,11 @@ Anti Border Hopping:
 #############################
 # Should new players on your server be protected from PvP (If they want to PvP they can use /newbie disable)
 Newbie Protection:
-  Enabled: true
+  Enabled: false
   # How many seconds should newbie protection last, persists through restarts
   Time: 600
   # If players should be allowed to remove their protection with /newbie disable
-  Allow Player Disable: true
+  Allow Player Disable: false
   # Block players from picking up items or place blocks while they have protection
   Block Pick Items: false
   Block Place Blocks: false
@@ -190,15 +173,14 @@ Newbie Protection:
   Protect From Everything: false
   # Display a boss bar showing remaining newbie protection time
   Boss Bar:
-    Enabled: true
+    Enabled: false
     # Message to show in the boss bar. Use <time> placeholder for remaining time (auto-formatted as min:sec)
     Message: '&6✦ &a&lNewbie Protection &6✦ &e&l<time>'
     # See here for bar color options - https://hub.spigotmc.org/javadocs/spigot/org/bukkit/boss/BarColor.html
     BarColor: GREEN
     # See here for bar style options - https://hub.spigotmc.org/javadocs/spigot/org/bukkit/boss/BarStyle.html
     BarStyle: SOLID
-  Command Blacklist:
-    - 'examplecommand'
+  Command Blacklist: []
 
 #####################
 ####  Cooldowns  ####
@@ -236,34 +218,31 @@ Player Kills:
     Cooldown: -1
     # Commands to execute on kill ({player} is the killer, {victim} is the victim, {item} is the item material in hand)
     Commands:
-      - 'examplecommand {player} killed {victim} with {item}'
+      - 'pvp <victim> off'
   # Commands to execute on respawn (<player> is the respawning player)
-  Commands On Respawn:
-    - 'examplecommand {player} respawned after dying in PvP combat'
+  Commands On Respawn: []
   # WorldGuard regions where rewards, penalties and commands will not be executed
-  WorldGuard Exclusions:
-    - 'exampleregion'
+  WorldGuard Exclusions: []
     
   # Prevent player abuse by killing the same player several times to rise in rank or even just grief
   # Example - If a player X kills player Y more than 5 times under the time limit, it executes the commands defined (kick, jail, etc)
   Anti Kill Abuse:
-    Enabled: true
-    Max Kills: 5
-    Time Limit: 20
+    Enabled: false
+    Max Kills: 0
+    Time Limit: 0
     # Warn the player 1 kill before they are punished with the commands
     Warn Before: true
     # Possible variables are {player} and {victim}
-    Commands on Abuse:
-      - 'kick {player} &cKill Abuse Is Not Allowed!'
+    Commands on Abuse: []
     # After respawn, how many seconds should players be protected (0 to disable)
-    Respawn Protection: 3
+    Respawn Protection: 0
 
 ##########################
 ####  Other Settings  ####
 ##########################
 Other Settings:
   # Enable blood particles on PvP hits
-  PvP Blood: true
+  PvP Blood: false
   # Ignore hits from snowballs, eggs, fishing rod and others
   Ignore No Damage Hits: true
   # Send protection messages (PvP disabled, newbie protection, etc.) to action bar instead of chat
@@ -277,20 +256,20 @@ Other Settings:
   Player Drop Mode: ALWAYS
   # Show player health, uses scoreboards so might conflict with other plugins
   Show health under name:
-    Enabled: true
+    Enabled: false
     Display Name: '&c❤'
 
 # What should be disabled when a player enters PvP
 Disable On Hit:
-  Fly: true
+  Fly: false
   # Whether to restore flight after combat ends. Set to false if you have items that grant temporary flight
-  Restore Fly: true
+  Restore Fly: false
   # Anything not Survival gets disabled
-  GameMode: true
+  GameMode: false
   # Disguises from LibsDisguises
-  Disguise: true
+  Disguise: false
   # GodMode from Essentials or CMI (in premium version)
-  GodMode: true
+  GodMode: false
   # Makes player fall down if they're tagged while elytra gliding
   Elytra: false
   # Invisibility potions, defaults to false as it's a vanilla feature
@@ -316,8 +295,8 @@ Placeholders:
 # Should PvPManager be allowed to check for updates and tell you about them
 # Auto Update - After checking should the update be downloaded automatically for you?
 Update Check:
-  Enabled: true
-  Auto Update: true
+  Enabled: false
+  Auto Update: false
 
 Metrics:
   Opt-out: false

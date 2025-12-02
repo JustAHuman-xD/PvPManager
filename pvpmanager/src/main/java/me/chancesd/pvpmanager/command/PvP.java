@@ -96,7 +96,12 @@ public class PvP extends BaseCommand {
 
 	private void togglePvPAdmin(final CommandSender sender, final Player player, final boolean state, final boolean toggle) {
 		final CombatPlayer specifiedPlayer = ph.get(player);
-		specifiedPlayer.setPvP(toggle ? !specifiedPlayer.hasPvPEnabled() : state);
+        boolean pvp = toggle ? !specifiedPlayer.hasPvPEnabled() : state;
+        if (pvp && !player.hasPermission("pvpmanager.pvpstatus.change")) {
+            sender.sendMessage(Lang.ERROR_PVP_TOGGLE_ADMIN_FORCE_PVP.msg(player.getName()));
+            return;
+        }
+        specifiedPlayer.setPvP(pvp);
 		final String stateMessage = specifiedPlayer.hasPvPEnabled() ? Lang.ENABLED.msg() : Lang.DISABLED.msg();
 		sender.sendMessage(Lang.PVP_TOGGLE_ADMIN_CHANGED.msg(player.getName(), stateMessage));
 	}

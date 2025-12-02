@@ -30,14 +30,15 @@ public class PlayerListener1_11 implements Listener {
 		final Projectile entity = event.getEntity();
 		final ProjectileSource shooter = entity.getShooter();
 		final ItemCooldown itemCooldown = Conf.ITEM_COOLDOWNS.asMap().get(Material.ENDER_PEARL);
-		if (itemCooldown == null || entity.getType() != EntityType.ENDER_PEARL || !(shooter instanceof Player))
+		if (itemCooldown == null || entity.getType() != EntityType.ENDER_PEARL || !(shooter instanceof Player player))
 			return;
 
-		final Player player = (Player) shooter;
-		final CombatPlayer pvPlayer = playerHandler.get(player);
-
 		// Run in next tick otherwise doesn't work
-		ScheduleUtils.runPlatformTask(() -> pvPlayer.setItemCooldown(Material.ENDER_PEARL, itemCooldown), player);
+		ScheduleUtils.runPlatformTask(() -> {
+            CombatPlayer pvPlayer = playerHandler.get(player);
+            if (pvPlayer != null)
+                pvPlayer.setItemCooldown(Material.ENDER_PEARL, itemCooldown);
+        }, player);
 	}
 
 	@EventHandler

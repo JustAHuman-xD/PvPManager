@@ -151,6 +151,12 @@
 			<scope>provided</scope>
 		</dependency>
 
+        <dependency>
+            <groupId>net.kyori</groupId>
+            <artifactId>adventure-text-minimessage</artifactId>
+            <version>4.25.0</version>
+        </dependency>
+
 		<dependency>
 			<groupId>io.papermc.paper</groupId>
 			<artifactId>paper-api</artifactId>
@@ -274,14 +280,6 @@
 					<artifactId>*</artifactId>
 				</exclusion>
 			</exclusions>
-		</dependency>
-
-		<!-- KingdomsX -->
-		<dependency>
-			<groupId>com.github.cryptomorin</groupId>
-			<artifactId>kingdoms</artifactId>
-			<version>1.16.8.1.1</version>
-			<scope>provided</scope>
 		</dependency>
 
 		<!-- GriefPrevention -->

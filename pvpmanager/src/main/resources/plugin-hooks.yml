@@ -3,9 +3,6 @@ Plugin Hooks:
   Essentials:
     # Should AFK players be protected from other players
     Protect AFK: true
-  Kingdoms:
-    # Disable PvP and newbie protection if the players are in an invasion
-    No Protection In War: true
   SimpleClans:
     # Disable PvP and newbie protection if the players are in a SimpleClans war
     No Protection In War: true
@@ -20,6 +17,6 @@ Plugin Hooks:
   # This only works if you have the TAB plugin, disabling both options will make PvPManager use normal scoreboard teams
   TAB:
     # Show combat prefix/suffix in the playerlist (tab)
-    Show In Tab: true
+    Show In Tab: false
     # Show combat prefix/suffix above the player's head
-    Show Above Player: true
+    Show Above Player: false

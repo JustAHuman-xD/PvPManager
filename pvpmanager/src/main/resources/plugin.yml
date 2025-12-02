@@ -18,7 +18,6 @@ softdepend:
   - Towny
   - HuskTowns
   - HuskClaims
-  - Kingdoms
   - TAB
 
 libraries:

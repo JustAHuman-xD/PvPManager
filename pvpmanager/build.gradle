@@ -31,7 +31,6 @@ dependencies {
     compileOnly('LibsDisguises:LibsDisguises:10.0.44') {
         exclude group: '*', module: '*'
     }
-    compileOnly 'com.github.cryptomorin:kingdoms:1.16.8.1.1'
     compileOnly 'com.github.TechFortress:GriefPrevention:17.0.0'
     compileOnly 'com.github.NEZNAMY:TAB-API:5.2.5'
 

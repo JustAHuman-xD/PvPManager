@@ -31,6 +31,7 @@ public class PlaceholderProcessor {
 		registerPlaceholder("combat_timeleft");
 		registerPlaceholder("combat_timeleft_ms");
 		registerPlaceholder("pvp_status");
+        registerPlaceholder("pvp_status_prefix");
 		registerPlaceholder("pvp_command_timeleft");
 		registerPlaceholder("is_newbie");
 		registerPlaceholder("newbie_timeleft");
@@ -80,6 +81,8 @@ public class PlaceholderProcessor {
 			return getPAPIBoolean(p.isInCombat());
 		case "pvp_status":
 			return getPAPIBoolean(p.hasPvPEnabled());
+        case "pvp_status_prefix":
+            return p.hasPvPEnabled() ? Conf.TOGGLE_PREFIX_ON.asString() : Conf.TOGGLE_PREFIX_OFF.asString();
 		case "is_newbie":
 			return getPAPIBoolean(p.isNewbie());
 		case "has_override":
