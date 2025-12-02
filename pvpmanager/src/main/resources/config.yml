@@ -194,11 +194,11 @@ Item Cooldowns:
   Combat:
     ENDER_PEARL: 5
     WIND_CHARGE: 1
-    GOLDEN_APPLE: 30
-    ENCHANTED_GOLDEN_APPLE: 60
+    GOLDEN_APPLE: 10
+    ENCHANTED_GOLDEN_APPLE: 30
   Global:
-    GOLDEN_APPLE: 30
-    ENCHANTED_GOLDEN_APPLE: 60
+    GOLDEN_APPLE: 0
+    ENCHANTED_GOLDEN_APPLE: 0
 
 ########################
 ####  Player Kills  ####

@@ -2,6 +2,7 @@ package me.chancesd.pvpmanager.listener;
 
 import java.util.concurrent.TimeUnit;
 
+import org.bukkit.Bukkit;
 import org.bukkit.Effect;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -14,6 +15,7 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
 import org.bukkit.entity.TNTPrimed;
+import org.bukkit.entity.Tameable;
 import org.bukkit.entity.ThrownPotion;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -22,6 +24,7 @@ import org.bukkit.event.block.BlockIgniteEvent;
 import org.bukkit.event.block.BlockIgniteEvent.IgniteCause;
 import org.bukkit.event.entity.EntityCombustByEntityEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 import org.bukkit.event.entity.PotionSplashEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.weather.LightningStrikeEvent;
@@ -291,6 +294,30 @@ public class EntityListener implements Listener {
 			pvPlayer.tag(true, enemy != null ? enemy : pvPlayer);
 		}
 	}
+
+    @EventHandler(ignoreCancelled = true)
+    public void onWolfTarget(EntityTargetLivingEntityEvent event) {
+        if (event.getReason() != EntityTargetLivingEntityEvent.TargetReason.OWNER_ATTACKED_TARGET &&
+            event.getReason() != EntityTargetLivingEntityEvent.TargetReason.TARGET_ATTACKED_OWNER)
+            return;
+
+        if (event.getEntity() instanceof Tameable tameable && tameable.isTamed()) {
+            Player owner = Bukkit.getPlayer(tameable.getOwnerUniqueId());
+            if (owner != null) {
+                CombatPlayer combatOwner = playerHandler.get(owner);
+                if (combatOwner != null && !combatOwner.hasPvPEnabled()) {
+                    event.setCancelled(true);
+                }
+            }
+
+            if (event.getTarget() instanceof Player target) {
+                CombatPlayer combatTarget = playerHandler.get(target);
+                if (combatTarget != null && !combatTarget.hasPvPEnabled()) {
+                    event.setCancelled(true);
+                }
+            }
+        }
+    }
 
 	@Nullable
 	private Player getAttacker(final Entity damager) {

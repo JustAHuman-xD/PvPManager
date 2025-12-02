@@ -87,7 +87,7 @@ public enum Lang implements TimeLangProvider {
 	ERROR_PVP_COOLDOWN("Error_PvP_Cooldown", Replacement.TIME),
 	ERROR_PVP_TOGGLE_NO_PVP("Error_PvPToggle_NoPvP"),
 	ERROR_PVP_TOGGLE_FORCE_PVP("Error_PvPToggle_ForcePvP"),
-    ERROR_PVP_TOGGLE_ADMIN_FORCE_PVP("Error_PvPToggle_Admin_ForcePvP"),
+    ERROR_PVP_TOGGLE_ADMIN_FORCE_PVP("Error_PvPToggle_Admin_ForcePvP", Replacement.PLAYER),
 	ERROR_PERMISSION("Error_Permission"),
 	ERROR_NOT_PLAYER("Error_Not_Player"),
 	MONEY_REWARD("Money_Reward", Replacement.VICTIM, Replacement.MONEY),
